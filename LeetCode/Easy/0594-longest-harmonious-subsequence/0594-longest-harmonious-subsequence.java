@@ -1,20 +1,16 @@
 class Solution {
     public int findLHS(int[] nums) {
-        Arrays.sort(nums);
-        int l=0;
-        int r=1;
-        int res=0;
-        while(r<nums.length){
-            int dif = nums[r]-nums[l];
-            if(dif==1){
-                res= Math.max(res, r-l+1);
-            }
-            if(dif>1){
-                l++;
-            }else if(dif<=1){
-                r++;
-            }
+        HashMap<Integer,Integer> map = new HashMap<>();
+        int sum=0;
+        for(int i=0;i<nums.length;i++){
+            map.put(nums[i],map.getOrDefault(nums[i],0)+1);
+
         }
-        return res;
+
+        for(int k : map.keySet()){
+            if(map.containsKey(k+1))
+            sum=Math.max(sum , map.get(k)+map.get(k+1));
+        }
+        return sum;
     }
 }
