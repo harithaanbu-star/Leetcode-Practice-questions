@@ -1,22 +1,21 @@
 class Solution {
     public int numOfSubarrays(int[] arr, int k, int threshold) {
+        int n= arr.length;
         int st =0;
-        int end = k;
-        int sum=0;
-        int cnt=0; 
-        for(int i=st;i<end;i++){
-            sum+=arr[i];
+        int en =k;
+        int tot=0;
+        int cnt=0;
+        for(int i=0;i<k;i++){
+            tot+=arr[i];
         }
-        if(sum/k >=threshold) cnt++;
-        while(end<arr.length){
-            sum-=arr[st];
-            sum+=arr[end];
-            if(sum/k >=threshold) cnt++;
-            st++;
-            end++;
+        if(tot/k >=threshold){
+            cnt++;
+        }while(en<n){
+            tot-=arr[st++];
+            tot+=arr[en];
+            en++;
+            if(tot/k >=threshold) cnt++;
         }
-
-
         return cnt;
     }
 }
