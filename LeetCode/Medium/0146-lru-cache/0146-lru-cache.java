@@ -15,7 +15,7 @@ class LRUCache {
     
     public void put(int key, int value) {
         if(map.containsKey(key)){
-            map.remove(key);
+           // map.remove(key);
             map.put(key,value);
             return;
         }
