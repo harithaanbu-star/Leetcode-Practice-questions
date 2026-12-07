@@ -1,18 +1,21 @@
 class Solution {
     public int trap(int[] height) {
-        int n = height.length;
-        int[] pre = new int[n];
-        pre[0]=height[0];
-        int [] suf= new int[n];
-        suf[n-1]=height[n-1];
-        int water =0;
+        int n= height.length;
+        int[] suff = new int[n];
+        int [] pref = new int[n];
+        pref[0]=height[0];
+        suff[n-1]=height[n-1];
         for(int i=1;i<n;i++){
-            pre[i]=Math.max(pre[i-1],height[i]);
-            suf[n-i-1]=Math.max(suf[n-i],height[n-i-1]);
+            pref[i]=Math.max(pref[i-1],height[i]);
+            
         }
-        for(int j=0;j<n;j++){
-            water+=Math.min(pre[j],suf[j])-height[j];
+        for(int i=n-2;i>=0;i--){
+            suff[i]= Math.max(suff[i+1],height[i]);
         }
-        return water;
+        int wat =0;
+        for(int i=0;i<n;i++){
+            wat+=Math.min(suff[i],pref[i])-height[i];
+        }
+        return wat;
     }
 }
