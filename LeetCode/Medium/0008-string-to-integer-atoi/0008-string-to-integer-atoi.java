@@ -19,7 +19,7 @@ class Solution {
        for(int i=0;i<sb.length();i++){
         if(Character.isDigit(sb.charAt(i))){
         ans= ans*10 +(sb.charAt(i)-'0');
-        if(neg && ans>2147483647L){
+        if(neg && ans>-(long)Integer.MIN_VALUE){
             return Integer.MIN_VALUE;
         }else if (!neg && ans>Integer.MAX_VALUE){
             return Integer.MAX_VALUE;
