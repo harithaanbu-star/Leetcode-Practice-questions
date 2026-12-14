@@ -19,27 +19,26 @@ class Solution {
         Queue<TreeNode> q = new LinkedList<>();
         if(root!=null){
             q.offer(root);
+           // list.add(new ArrayList<>((root.val)));
         }
-       
-        while(!q.isEmpty()){ 
-            int remove = q.size();
+        while(!q.isEmpty()){
             List<Integer> li = new ArrayList<>();
-            while(remove -->0){
-            TreeNode cur =q.poll();
+            int x=q.size();
+            while(x-->0){
+            TreeNode cur = q.poll();
             li.add(cur.val);
             if(cur.left!=null){
                 q.offer(cur.left);
+                //li.add(cur.left.val);
             }
             if(cur.right!=null){
                 q.offer(cur.right);
+               // li.add(cur.right.val);
             }
-           
             
         }
-        if(!li.isEmpty()){
-                list.add(li);
-        }
-        }
+        if(!li.isEmpty())
+            list.add(li);}
         return list;
     }
 }
