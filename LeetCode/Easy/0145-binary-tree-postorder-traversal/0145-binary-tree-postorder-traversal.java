@@ -14,15 +14,15 @@
  * }
  */
 class Solution {
-    public static void postorder(TreeNode root, List<Integer> list){
-        if(root==null)return;
-        postorder(root.left,list);
-        postorder(root.right,list);
-        list.add(root.val);
-    }
     public List<Integer> postorderTraversal(TreeNode root) {
-        List<Integer> list = new ArrayList<>();
-        postorder(root,list);     
-        return list;
+        List<Integer> li = new  ArrayList<>();
+        dfs(root ,li);
+        return li;
+    }
+    public void dfs(TreeNode root,List<Integer> li){
+        if(root==null) return ;
+        dfs(root.left,li);
+        dfs(root.right,li);
+        li.add(root.val);
     }
 }
