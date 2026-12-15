@@ -14,17 +14,17 @@
  * }
  */
 class Solution {
-    static int heightBalance(TreeNode root){
-        if (root==null) return 0;
-        int left =heightBalance(root.left);
-        int right =heightBalance(root.right);
+    public boolean isBalanced(TreeNode root) {
+        return  balance(root)!=-1;
+    }
+    public int balance(TreeNode root){
+        if(root==null) return 0;
+        int left = balance(root.left);
+        int right= balance(root.right);
         if(left==-1 || right==-1){
             return -1;
         }
-        if(Math.abs(left-right)>1)return -1;
+        if(Math.abs(left-right)>1) return -1;
         return 1+Math.max(left,right);
-    }
-    public boolean isBalanced(TreeNode root) {
-        return heightBalance(root)!=-1;
     }
 }
