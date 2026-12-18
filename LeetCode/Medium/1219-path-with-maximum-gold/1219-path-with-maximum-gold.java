@@ -20,7 +20,8 @@ class Solution {
 
         }
         visit[i][j]=true;
-        int up = maxgold(grid,n,m,i-1,j,visit,cur+=grid[i][j]);
+        cur+=grid[i][j];
+        int up = maxgold(grid,n,m,i-1,j,visit,cur);
         //cur-=grid[i][j];
         int down =maxgold(grid,n,m,i+1,j,visit,cur);
         int left =maxgold(grid,n,m,i,j-1,visit,cur);
