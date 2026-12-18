@@ -1,33 +1,34 @@
 class Solution {
     public List<List<String>> partition(String s) {
-        List<List<String>> res = new ArrayList<>();
-        backtrack(res,s,0,new ArrayList<>());
-        return res;
-    }
-    static void backtrack(List<List<String>> res , String s , int i , List<String> ans){
         
+        List<List<String>> list = new ArrayList<>();
+
+        part(s,list,new ArrayList(),0);
+        return list;
+    }
+    public void part(String s ,List<List<String>> list , List<String> li ,int i){
         if(i==s.length()){
-            res.add(new ArrayList<>(ans));
-            return;
+            list.add(new ArrayList<>(li));
+            return ;
         }
         for(int j=i;j<s.length();j++){
-            String ss = s.substring(i,j+1);
-            if(isPalindrome(ss)){
-                ans.add(ss);
-            
-            backtrack(res,s,j+1,ans);
-            ans.remove(ans.size()-1);
+            String sub= s.substring(i,j+1);
+            if(palin(sub)){
+                li.add(sub);
+                 part(s,list,li,j+1);
+            li.remove(li.size()-1);
+            }
+           
         }
-    }}
-    static boolean isPalindrome(String pal){
-        int left=0;
-        int right=pal.length()-1;
-        while(left<=right){
-            if(pal.charAt(left)!=pal.charAt(right)){
+
+    }
+    public boolean palin(String ss ){
+        int i=0,j=ss.length()-1;
+        while(i<=j){
+            if(ss.charAt(i)!=ss.charAt(j)){
                 return false;
             }
-            left++;
-            right--;
+            i++;j--;
         }
         return true;
     }
