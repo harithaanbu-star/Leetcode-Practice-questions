@@ -1,21 +1,22 @@
 class Solution {
     public int numRescueBoats(int[] people, int limit) {
-        int l=0;
-        int r=people.length-1;
-        int boat=0;
-        Arrays.sort(people);
-        while(l<r){
-            if(people[l]+people[r]>limit){
-                boat++;
-                r--;
-            }else{
-                l++;
-                r--;
-                boat++;
-            }
-            if(l==r) boat++;
-            
+        int max=0;
+        List<Integer> li = new ArrayList<>();
+        for(int x: people){
+            li.add(x);
         }
-        return boat;
+        Collections.sort(li,(a,b)->Integer.compare(b,a));
+        int i=0;
+        int j=li.size()-1;
+        while(i<=j){
+        if(li.get(i)+li.get(j)<=limit){
+            i++;
+            j--;
+            max++;
+        }else if(li.get(i)<=limit){
+            max++;
+            i++;
+        } }
+        return max;
     }
 }
