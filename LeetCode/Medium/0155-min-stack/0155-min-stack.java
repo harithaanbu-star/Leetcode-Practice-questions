@@ -1,9 +1,9 @@
 class MinStack {
-        Stack<Integer> st ;
-        Stack<Integer> minst;
+    Stack<Integer> st ;
+    Stack<Integer> minst;
     public MinStack() {
         st = new Stack<>();
-        minst = new Stack<>();
+        minst= new Stack<>();
     }
     
     public void push(int value) {
@@ -11,13 +11,19 @@ class MinStack {
             minst.push(value);
         }
         st.push(value);
+        // System.out.println("minstack "+ minst);
+        // System.out.println("Stack "+ minst);
     }
     
     public void pop() {
+        // System.out.println("minstack before deleting "+ minst);
+        // System.out.println("Stack before deleting"+ minst);
         if(st.peek().equals(minst.peek())){
             minst.pop();
         }
         st.pop();
+        // System.out.println("minstack after deleting "+ minst);
+        // System.out.println("Stack after deleting"+ minst);
     }
     
     public int top() {
@@ -25,9 +31,7 @@ class MinStack {
     }
     
     public int getMin() {
-       // if(!st.isEmpty())
         return minst.peek();
-       // return ;
     }
 }
 
