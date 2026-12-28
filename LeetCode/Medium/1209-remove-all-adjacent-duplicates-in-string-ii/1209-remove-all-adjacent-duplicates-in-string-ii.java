@@ -1,33 +1,28 @@
 class Solution {
     public String removeDuplicates(String s, int k) {
-        Stack<Character> st = new Stack<>();;
-        Stack<Integer>  cnt = new Stack<>();
+        Stack<Character> st = new Stack<>();
+        Stack<Integer> cnt=new Stack<>();
+
         for(int i=0;i<s.length();i++){
-            
-            if(!cnt.isEmpty() && s.charAt(i)==st.peek()){
+            char ch = s.charAt(i);
+            if(!cnt.isEmpty()  && st.peek()==ch){
                 cnt.push(cnt.pop()+1);
-                st.push(s.charAt(i));
             }else{
                 cnt.push(1);
-                st.push(s.charAt(i));
             }
-           
+            st.push(ch);
             if(cnt.peek()==k){
-                for(int a=0;a<k;a++){
+                cnt.pop();
+                for(int j=0;j<k;j++){
                     st.pop();
                 }
-                cnt.pop();
             }
+            
         }
-        String [] arr = new String[st.size()];
-        for(int l=st.size()-1;l>=0;l--){
-            arr[l]=String.valueOf(st.pop());
-           // System.out.println(arr[l]);
+        StringBuilder sb = new StringBuilder();
+        while(!st.isEmpty()){
+            sb.append(st.pop());
         }
-        String answer ="";
-        for(int m=0;m<arr.length;m++){
-            answer+=arr[m];
-        }
-        return answer;
+        return sb.reverse().toString();
     }
 }
